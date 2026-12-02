@@ -1,0 +1,141 @@
+========================================================================
+PROJECT: Tour & Safari Booking System (Packages, Guides, Vehicles, Payments)
+PHASE 1: System Variables, Data Types & Architectural Justifications
+========================================================================
+
+------------------------------------------------------------------------
+1. AUTHENTICATION & LOGIN MODULE
+------------------------------------------------------------------------
+userId : Integer / UUID (String)
+// Chosen as an Integer (auto-increment) or UUID String to uniquely index and retrieve user records quickly without exposing personal details.
+
+username : String
+// Chosen as a String because usernames contain alphanumeric characters and symbols (e.g., "husayn_dev").
+
+email : String
+// Chosen as a String because email addresses combine text, numbers, and special characters like '@' and '.'.
+
+passwordHash : String
+// Chosen as a String because cryptographic hashing algorithms (like bcrypt or SHA-256) output fixed-length alphanumeric character strings, never raw numbers.
+
+isLoggedIn : Boolean
+// Chosen as a Boolean because authentication state only requires two binary values: true (authenticated) or false (logged out).
+
+userRole : String (or Enum)
+// Chosen as a String/Enum to categorize access levels clearly (e.g., "ADMIN", "TOURIST", "GUIDE") rather than using confusing numeric codes.
+
+loginAttempts : Integer
+// Chosen as an Integer because failed login counts are whole numbers that need simple arithmetic incrementing to lock accounts after brute-force attempts.
+
+
+------------------------------------------------------------------------
+2. USER & CUSTOMER PROFILE MODULE
+------------------------------------------------------------------------
+fullName : String
+// Chosen as a String because names consist of alphabetic characters, spaces, and occasionally hyphens or apostrophes.
+
+phoneNumber : String
+// Chosen as a String rather than an Integer or Long because phone numbers contain leading zeros (e.g., "0712..."), country code prefixes ("+254"), spaces, or dashes, which numeric types would strip or reject, and no mathematical calculations are ever performed on phone numbers.
+
+nationalIdOrPassport : String
+// Chosen as a String because passport numbers combine letters and digits (e.g., "AK123456"), and national IDs may contain leading zeros that integer types would drop.
+
+nationality : String
+// Chosen as a String to store country names or ISO country codes (e.g., "Kenyan", "KE") for park fee tier calculations (citizen vs. non-resident).
+
+
+------------------------------------------------------------------------
+3. TOUR & SAFARI PACKAGES MODULE
+------------------------------------------------------------------------
+packageId : Integer
+// Chosen as an Integer for fast primary-key indexing and relational joins across bookings.
+
+packageTitle : String
+// Chosen as a String to hold descriptive text titles (e.g., "3-Day Maasai Mara Luxury Safari").
+
+destination : String
+// Chosen as a String to store location names (e.g., "Maasai Mara", "Amboseli", "Mount Kenya").
+
+durationDays : Integer
+// Chosen as an Integer because tour durations are counted in whole days and used in date calculations.
+
+pricePerPerson : Decimal (or Double/Float)
+// Chosen as a Decimal (specifically Decimal/BigDecimal in databases/finance) rather than an Integer to accurately represent cents/sub-units and prevent floating-point rounding errors during currency calculations.
+
+maxCapacity : Integer
+// Chosen as an Integer because passenger limits are whole counts compared against booked seats.
+
+isAvailable : Boolean
+// Chosen as a Boolean to toggle package visibility on or off depending on seasonal availability.
+
+
+------------------------------------------------------------------------
+4. GUIDES & SAFARI VEHICLES MODULE
+------------------------------------------------------------------------
+guideId : Integer
+// Chosen as an Integer to uniquely link an assigned tour guide to a specific booking schedule.
+
+guideLicenseNumber : String
+// Chosen as a String because tourism/driver license numbers (e.g., TRA or NTSA licenses) are alphanumeric and may include slashes or leading zeros.
+
+vehicleId : Integer
+// Chosen as an Integer for relational mapping between vehicles and scheduled safari trips.
+
+vehicleRegistration : String
+// Chosen as a String because license plates combine letters and numbers (e.g., "KDA 123B").
+
+vehicleType : String
+// Chosen as a String to describe the vehicle category (e.g., "4x4 Land Cruiser", "Tour Van").
+
+seatCapacity : Integer
+// Chosen as an Integer to mathematically validate whether a vehicle can accommodate the group size in a booking.
+
+isVehicleActive : Boolean
+// Chosen as a Boolean to track whether a vehicle is roadworthy/available or currently in maintenance.
+
+
+------------------------------------------------------------------------
+5. BOOKINGS MODULE
+------------------------------------------------------------------------
+bookingId : Integer
+// Chosen as an Integer for unique record identification and foreign-key referencing in the payments table.
+
+bookingReference : String
+// Chosen as a String because customer-facing booking codes combine prefixes, dates, and random characters (e.g., "SAF-2026-89X").
+
+startDate : Date (or ISO-8601 String)
+// Chosen as a Date object so the system can validate calendar availability, prevent double-booking, and calculate end dates.
+
+numberOfGuests : Integer
+// Chosen as an Integer because guest headcount is a whole number multiplied by pricePerPerson to compute total cost.
+
+totalAmount : Decimal
+// Chosen as a Decimal to store exact monetary totals without floating-point precision loss.
+
+bookingStatus : String (or Enum)
+// Chosen as a String/Enum to clearly represent workflow states ("PENDING", "CONFIRMED", "CANCELLED", "COMPLETED").
+
+
+------------------------------------------------------------------------
+6. PAYMENTS MODULE
+------------------------------------------------------------------------
+paymentId : Integer
+// Chosen as an Integer to uniquely identify each payment attempt in the database.
+
+transactionCode : String
+// Chosen as a String because payment gateway references (such as M-Pesa receipt numbers like "QWE45RT67Y" or Stripe IDs) are alphanumeric strings.
+
+paymentMethod : String
+// Chosen as a String to record the channel used (e.g., "M-Pesa", "Card", "Bank Transfer").
+
+amountPaid : Decimal
+// Chosen as a Decimal to ensure exact financial reconciliation against totalAmount.
+
+currency : String
+// Chosen as a String to hold standard 3-letter ISO currency codes (e.g., "KES", "USD").
+
+paymentTimestamp : DateTime
+// Chosen as a DateTime type to record both the exact date and time a payment was settled for auditing and receipt generation.
+
+isPaymentVerified : Boolean
+// Chosen as a Boolean to confirm whether webhook/callback verification succeeded before marking a booking as confirmed.
