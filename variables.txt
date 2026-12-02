@@ -1,0 +1,66 @@
+========================================================================
+PROJECT: Tour & Safari Booking System
+PHASE 1 - PART 1 OF 3: AUTHENTICATION & PROFILE
+
+========================================================================
+1. AUTHENTICATION & LOGIN MODULE   [LOGIN GROUP]
+========================================================================
+Everything in this group is used when someone signs up, logs in or is
+checked for access.
+
+userId : Integer
+// An auto-incrementing whole number. It's fast to search and join on, and
+// it's only ever used internally, so it never shows personal details.
+// (If the system later goes public-facing with distributed servers, swap
+// this for a UUID String. Pick one and stick with it across all tables.)
+
+username : String
+// Usernames mix letters, numbers and symbols (e.g. "husayn_dev"), so
+// they can only be text.
+
+email : String
+// An email has letters, numbers and special characters like "@" and ".".
+// It's text, even though it looks structured.
+
+passwordHash : String
+// We never store the real password. A hashing algorithm like bcrypt turns
+// it into a long jumble of letters and digits, and that jumble is text.
+// It's far too long to fit in any number type anyway.
+
+isLoggedIn : Boolean
+// There are only two possible states: logged in (true) or not (false).
+// A Boolean says exactly that and nothing more.
+
+userRole : String (Enum)
+// Roles like "ADMIN", "TOURIST" and "GUIDE" are far easier to read than
+// numeric codes like 1, 2, 3. An Enum keeps the allowed values tidy so
+// nobody can type "Admn" by accident.
+
+loginAttempts : Integer
+// Failed logins are counted in whole numbers. We add 1 each time and lock
+// the account after a set limit, which protects against brute-force
+// guessing.
+
+
+========================================================================
+2. USER & CUSTOMER PROFILE MODULE
+========================================================================
+
+fullName : String
+// Names are letters, and sometimes spaces, hyphens or apostrophes
+// (e.g. "Mary-Anne O'Neil").
+
+phoneNumber : String
+// Not an Integer or Long, for three reasons:
+//   1. Leading zeros get dropped: 0712345678 would turn into 712345678.
+//   2. Phone numbers carry "+" signs, spaces and dashes (+254 712 345 678).
+//   3. We never add, subtract or multiply phone numbers, so there's no
+//      reason to treat them as numbers at all.
+
+nationalIdOrPassport : String
+// Passport numbers mix letters and digits (e.g. "AK123456"), and national
+// IDs can start with zeros. Numeric types would break both.
+
+nationality : String
+// Stores a country name or ISO code (e.g. "Kenyan" or "KE"). We need it
+// to work out park fee tiers, such as citizen vs. non-resident rates.
