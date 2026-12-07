@@ -1,0 +1,74 @@
+========================================================================
+PROJECT: Tour & Safari Booking System
+PHASE 1 - PART 2 OF 3: PACKAGES, GUIDES & VEHICLES
+
+
+NAMING CONVENTION
+-----------------
+- Every variable uses camelCase (e.g. numberOfGuests, not number_of_guests).
+- Names say what the value is: isLoggedIn, not flag1.
+- True/false variables start with "is" (isAvailable, isVehicleActive).
+- IDs end in "Id" (userId, bookingId), and they're always whole numbers
+  except userId, which is explained below.
+- Money is always a Decimal, never a plain float.
+
+========================================================================
+3. TOUR & SAFARI PACKAGES MODULE
+========================================================================
+
+packageId : Integer
+// A whole-number key that's quick to index and easy to use when joining
+// packages to bookings.
+
+packageTitle : String
+// Descriptive text such as "3-Day Maasai Mara Luxury Safari".
+
+destination : String
+// A place name, e.g. "Maasai Mara", "Amboseli" or "Mount Kenya".
+
+durationDays : Integer
+// Trips are counted in whole days, and we use this number when working
+// out end dates.
+
+pricePerPerson : Decimal
+// Money needs exact values. A Float or Double can give results like
+// 99.99999999 because of how computers store fractions, and that causes
+// real accounting errors. Decimal (BigDecimal in Java) keeps cents exact.
+
+maxCapacity : Integer
+// The most guests a package can take. It's a whole number we compare
+// against seats already booked.
+
+isAvailable : Boolean
+// Lets us switch a package on or off (for example, out of season) without
+// deleting it.
+
+
+========================================================================
+4. GUIDES & SAFARI VEHICLES MODULE
+========================================================================
+
+guideId : Integer
+// A whole-number key linking a guide to a particular booking or schedule.
+
+guideLicenseNumber : String
+// Guide and driver licence numbers (e.g. from TRA or NTSA) can include
+// letters, slashes and leading zeros. Text keeps all of that intact.
+
+vehicleId : Integer
+// A whole-number key linking vehicles to scheduled trips.
+
+vehicleRegistration : String
+// Number plates mix letters, numbers and spaces (e.g. "KDA 123B").
+
+vehicleType : String
+// A short description of the category, such as "4x4 Land Cruiser" or
+// "Tour Van".
+
+seatCapacity : Integer
+// A whole number of seats. We compare it to the group size to check that
+// everyone fits in the vehicle.
+
+isVehicleActive : Boolean
+// True if the vehicle is roadworthy and available, false if it's in the
+// garage or out of service.
