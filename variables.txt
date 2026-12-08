@@ -1,4 +1,4 @@
-========================================================================
+
 PROJECT: Tour & Safari Booking System
 PHASE 1 - PART 1 OF 3: AUTHENTICATION & PROFILE
 
