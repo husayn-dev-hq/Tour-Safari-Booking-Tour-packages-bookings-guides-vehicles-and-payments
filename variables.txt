@@ -63,7 +63,7 @@ vehicleRegistration : String
 
 vehicleType : String
 // A short description of the category, such as "4x4 Land Cruiser" or
-// "Tour Van".
+ "Tour Van".
 
 seatCapacity : Integer
 // A whole number of seats. We compare it to the group size to check that
