@@ -1,16 +1,6 @@
 ========================================================================
 PROJECT: Tour & Safari Booking System
-PHASE 1 - PART 2 OF 3: PACKAGES, GUIDES & VEHICLES
-
-
-NAMING CONVENTION
------------------
-- Every variable uses camelCase (e.g. numberOfGuests, not number_of_guests).
-- Names say what the value is: isLoggedIn, not flag1.
-- True/false variables start with "is" (isAvailable, isVehicleActive).
-- IDs end in "Id" (userId, bookingId), and they're always whole numbers
-  except userId, which is explained below.
-- Money is always a Decimal, never a plain float.
+PHASE 1 - PART 2 OF 3:
 
 ========================================================================
 3. TOUR & SAFARI PACKAGES MODULE
